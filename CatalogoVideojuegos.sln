@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatalogoVideojuegos.API", "CatalogoVideojuegos.API\CatalogoVideojuegos.API.csproj", "{89606FE3-582E-4D21-AC33-40585B23174E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CatalogoVideojuegos.PruebasUI", "CatalogoVideojuegos.PruebasUI\CatalogoVideojuegos.PruebasUI.csproj", "{56E0F220-5293-4F0A-83A3-3457E64CB9A0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{89606FE3-582E-4D21-AC33-40585B23174E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{89606FE3-582E-4D21-AC33-40585B23174E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{89606FE3-582E-4D21-AC33-40585B23174E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56E0F220-5293-4F0A-83A3-3457E64CB9A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56E0F220-5293-4F0A-83A3-3457E64CB9A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56E0F220-5293-4F0A-83A3-3457E64CB9A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56E0F220-5293-4F0A-83A3-3457E64CB9A0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

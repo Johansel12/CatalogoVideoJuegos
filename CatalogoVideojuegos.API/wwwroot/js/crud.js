@@ -9,7 +9,38 @@ function registrarModulo(config) {
     modulos.push(config);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+/**
+ * Convierte un texto en un identificador para usar en atributos id
+ * (ej. "Reseñas" -> "resenas"). Facilita las pruebas automatizadas.
+ */
+function aIdentificador(texto) {
+    return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+/**
+ * Verifica la sesión. Si no hay usuario autenticado, redirige al login.
+ */
+async function verificarSesion() {
+    const respuesta = await fetch('/api/auth/sesion');
+    if (!respuesta.ok) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    const datos = await respuesta.json();
+    document.getElementById('usuario-actual').textContent = datos.usuario;
+    return true;
+}
+
+async function cerrarSesion() {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.href = 'login.html';
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    if (!(await verificarSesion())) return;
+    document.getElementById('cerrar-sesion').addEventListener('click', cerrarSesion);
+
     const menu = document.getElementById('menu');
 
     if (modulos.length === 0) {
@@ -21,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modulos.forEach((modulo, indice) => {
         const boton = document.createElement('button');
         boton.textContent = modulo.titulo;
+        boton.id = `menu-${aIdentificador(modulo.titulo)}`;
         boton.addEventListener('click', () => mostrarModulo(modulo, boton));
         menu.appendChild(boton);
         if (indice === 0) mostrarModulo(modulo, boton);
@@ -109,6 +141,10 @@ function mostrarMensaje(texto, tipo) {
 }
 
 async function leerError(respuesta) {
+    if (respuesta.status === 401) {
+        window.location.href = 'login.html';
+        return 'La sesión expiró. Inicie sesión nuevamente.';
+    }
     try {
         const datos = await respuesta.json();
         if (datos.errors) return Object.values(datos.errors).flat().join('\n');
@@ -169,7 +205,7 @@ async function cargarTabla(modulo) {
     }
 
     cuerpo.innerHTML = registros.map(registro => `
-        <tr>
+        <tr data-id="${registro.id}">
             ${modulo.columnas.map(c => {
                 const valor = c.formato ? c.formato(registro[c.campo]) : registro[c.campo];
                 return `<td>${escaparHtml(valor)}</td>`;
