@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión · Catálogo de Videojuegos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-login">
+    <section class="tarjeta caja-login">
+        <h1>🎮 Catálogo de Videojuegos</h1>
+        <p class="subtitulo">Inicie sesión para administrar el catálogo</p>
+
+        <form id="formulario-login" novalidate>
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username">
+
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" name="contrasena" autocomplete="current-password">
+
+            <button type="submit" id="btn-ingresar" class="principal">Ingresar</button>
+        </form>
+
+        <p id="mensaje-login" class="mensaje"></p>
+    </section>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
