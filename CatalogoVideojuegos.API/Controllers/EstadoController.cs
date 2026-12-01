@@ -6,6 +6,7 @@ namespace CatalogoVideojuegos.API.Controllers;
 /// Endpoint simple para verificar que la API está en funcionamiento.
 /// </summary>
 [ApiController]
+[Microsoft.AspNetCore.Authorization.AllowAnonymous]
 [Route("api/[controller]")]
 public class EstadoController : ControllerBase
 {
