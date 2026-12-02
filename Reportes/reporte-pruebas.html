@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte de pruebas automatizadas · Catálogo de Videojuegos</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f4f5fb; color: #1f2937; }
+  header { background: linear-gradient(135deg, #4f46e5, #3730a3); color: #fff; padding: 1.5rem 2rem; }
+  header h1 { margin: 0 0 .3rem; font-size: 1.5rem; }
+  header p { margin: .15rem 0; opacity: .9; }
+  main { padding: 1.5rem 2rem; max-width: 1200px; margin: auto; }
+  .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .dato { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; }
+  .dato span { display: block; color: #6b7280; font-size: .85rem; }
+  .dato strong { font-size: 1.8rem; }
+  .ok { color: #15803d; } .falla { color: #b91c1c; }
+  h2 { margin: 2rem 0 .75rem; font-size: 1.15rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; font-size: .9rem; }
+  th { background: #eef2ff; color: #3730a3; }
+  .etiqueta { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+  .feliz { background: #dcfce7; color: #166534; }
+  .negativa { background: #fee2e2; color: #991b1b; }
+  .limites { background: #fef3c7; color: #92400e; }
+  .estado-ok { background: #15803d; color: #fff; } .estado-falla { background: #b91c1c; color: #fff; }
+  img.miniatura { width: 220px; border: 1px solid #e5e7eb; border-radius: 6px; }
+  .detalle { color: #6b7280; font-size: .82rem; white-space: pre-line; }
+  footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 1.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reporte de pruebas automatizadas con Selenium</h1>
+  <p>Proyecto: Catálogo de Videojuegos (ASP.NET Core 8) · Pruebas: C# + NUnit + Selenium WebDriver</p>
+  <p>Autor: Johansel Beltre de León · Matrícula 2025-1877 · Programación III (ITLA)</p>
+  <p>Ejecución: 01/12/2026 11:41 PM · URL probada: http://localhost:5035</p>
+</header>
+<main>
+  <section class="resumen">
+    <div class="dato"><span>Pruebas ejecutadas</span><strong>25</strong></div>
+    <div class="dato"><span>Exitosas</span><strong class="ok">25</strong></div>
+    <div class="dato"><span>Fallidas</span><strong class="falla">0</strong></div>
+    <div class="dato"><span>Porcentaje de éxito</span><strong>100%</strong></div>
+  </section>  <h2>HU-01 Iniciar sesi&#243;n</h2>
+  <table>
+    <thead><tr><th>Escenario</th><th>Tipo</th><th>Estado</th><th>Duración</th><th>Captura</th></tr></thead>
+    <tbody>    <tr>
+      <td><strong>Entrar al cat&#225;logo sin haber iniciado sesi&#243;n redirige al login</strong><div class="detalle">AbrirCatalogo_SinSesion_RedirigeAlLogin</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>3.70 s</td>
+      <td><a href="capturas/AbrirCatalogo_SinSesion_RedirigeAlLogin.png" target="_blank"><img class="miniatura" src="capturas/AbrirCatalogo_SinSesion_RedirigeAlLogin.png" alt="Captura de AbrirCatalogo_SinSesion_RedirigeAlLogin"></a></td>
+    </tr>    <tr>
+      <td><strong>Con los campos vac&#237;os se pide completar usuario y contrase&#241;a</strong><div class="detalle">IniciarSesion_CamposVacios_MuestraError</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>4.99 s</td>
+      <td><a href="capturas/IniciarSesion_CamposVacios_MuestraError.png" target="_blank"><img class="miniatura" src="capturas/IniciarSesion_CamposVacios_MuestraError.png" alt="Captura de IniciarSesion_CamposVacios_MuestraError"></a></td>
+    </tr>    <tr>
+      <td><strong>Contrase&#241;a de 5 caracteres (m&#237;nimo - 1) es rechazada</strong><div class="detalle">IniciarSesion_ContrasenaFueraDeLimites_MuestraError(&quot;12345&quot;)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>4.61 s</td>
+      <td><a href="capturas/IniciarSesion_ContrasenaFueraDeLimites_MuestraError_12345.png" target="_blank"><img class="miniatura" src="capturas/IniciarSesion_ContrasenaFueraDeLimites_MuestraError_12345.png" alt="Captura de IniciarSesion_ContrasenaFueraDeLimites_MuestraError(&quot;12345&quot;)"></a></td>
+    </tr>    <tr>
+      <td><strong>Contrase&#241;a de 21 caracteres (m&#225;ximo + 1) es rechazada</strong><div class="detalle">IniciarSesion_ContrasenaFueraDeLimites_MuestraError(&quot;123456789012345678901&quot;)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>4.18 s</td>
+      <td><a href="capturas/IniciarSesion_ContrasenaFueraDeLimites_MuestraError_123456789012345678901.png" target="_blank"><img class="miniatura" src="capturas/IniciarSesion_ContrasenaFueraDeLimites_MuestraError_123456789012345678901.png" alt="Captura de IniciarSesion_ContrasenaFueraDeLimites_MuestraError(&quot;123456789012345678901&quot;)"></a></td>
+    </tr>    <tr>
+      <td><strong>Con contrase&#241;a incorrecta se muestra error y no se entra</strong><div class="detalle">IniciarSesion_ContrasenaIncorrecta_MuestraError</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>4.27 s</td>
+      <td><a href="capturas/IniciarSesion_ContrasenaIncorrecta_MuestraError.png" target="_blank"><img class="miniatura" src="capturas/IniciarSesion_ContrasenaIncorrecta_MuestraError.png" alt="Captura de IniciarSesion_ContrasenaIncorrecta_MuestraError"></a></td>
+    </tr>    <tr>
+      <td><strong>Inicia sesi&#243;n con credenciales v&#225;lidas y entra al cat&#225;logo</strong><div class="detalle">IniciarSesion_CredencialesValidas_MuestraElCatalogo</div></td>
+      <td><span class="etiqueta feliz">Camino feliz</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>4.48 s</td>
+      <td><a href="capturas/IniciarSesion_CredencialesValidas_MuestraElCatalogo.png" target="_blank"><img class="miniatura" src="capturas/IniciarSesion_CredencialesValidas_MuestraElCatalogo.png" alt="Captura de IniciarSesion_CredencialesValidas_MuestraElCatalogo"></a></td>
+    </tr>    <tr>
+      <td><strong>Usuario de 31 caracteres (m&#225;ximo + 1) es rechazado</strong><div class="detalle">IniciarSesion_UsuarioDe31Caracteres_MuestraError</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>4.01 s</td>
+      <td><a href="capturas/IniciarSesion_UsuarioDe31Caracteres_MuestraError.png" target="_blank"><img class="miniatura" src="capturas/IniciarSesion_UsuarioDe31Caracteres_MuestraError.png" alt="Captura de IniciarSesion_UsuarioDe31Caracteres_MuestraError"></a></td>
+    </tr></tbody></table>  <h2>HU-02 Registrar plataforma</h2>
+  <table>
+    <thead><tr><th>Escenario</th><th>Tipo</th><th>Estado</th><th>Duración</th><th>Captura</th></tr></thead>
+    <tbody>    <tr>
+      <td><strong>A&#241;o 1969 (m&#237;nimo - 1) es rechazado</strong><div class="detalle">Registrar_AnioDeLanzamiento(&quot;1969&quot;,False)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>7.43 s</td>
+      <td><a href="capturas/Registrar_AnioDeLanzamiento_1969_False.png" target="_blank"><img class="miniatura" src="capturas/Registrar_AnioDeLanzamiento_1969_False.png" alt="Captura de Registrar_AnioDeLanzamiento(&quot;1969&quot;,False)"></a></td>
+    </tr>    <tr>
+      <td><strong>A&#241;o 1970 (m&#237;nimo) es aceptado</strong><div class="detalle">Registrar_AnioDeLanzamiento(&quot;1970&quot;,True)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>7.19 s</td>
+      <td><a href="capturas/Registrar_AnioDeLanzamiento_1970_True.png" target="_blank"><img class="miniatura" src="capturas/Registrar_AnioDeLanzamiento_1970_True.png" alt="Captura de Registrar_AnioDeLanzamiento(&quot;1970&quot;,True)"></a></td>
+    </tr>    <tr>
+      <td><strong>Registra una plataforma con datos v&#225;lidos y aparece en la tabla</strong><div class="detalle">Registrar_DatosValidos_SeGuardaYApareceEnLaTabla</div></td>
+      <td><span class="etiqueta feliz">Camino feliz</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>7.33 s</td>
+      <td><a href="capturas/Registrar_DatosValidos_SeGuardaYApareceEnLaTabla.png" target="_blank"><img class="miniatura" src="capturas/Registrar_DatosValidos_SeGuardaYApareceEnLaTabla.png" alt="Captura de Registrar_DatosValidos_SeGuardaYApareceEnLaTabla"></a></td>
+    </tr>    <tr>
+      <td><strong>Nombre de 60 caracteres (m&#225;ximo) es aceptado</strong><div class="detalle">Registrar_LongitudDelNombre(60,True)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>7.92 s</td>
+      <td><a href="capturas/Registrar_LongitudDelNombre_60_True.png" target="_blank"><img class="miniatura" src="capturas/Registrar_LongitudDelNombre_60_True.png" alt="Captura de Registrar_LongitudDelNombre(60,True)"></a></td>
+    </tr>    <tr>
+      <td><strong>Nombre de 61 caracteres (m&#225;ximo + 1) es rechazado</strong><div class="detalle">Registrar_LongitudDelNombre(61,False)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>7.52 s</td>
+      <td><a href="capturas/Registrar_LongitudDelNombre_61_False.png" target="_blank"><img class="miniatura" src="capturas/Registrar_LongitudDelNombre_61_False.png" alt="Captura de Registrar_LongitudDelNombre(61,False)"></a></td>
+    </tr>    <tr>
+      <td><strong>Un nombre que ya existe es rechazado (no se permiten duplicados)</strong><div class="detalle">Registrar_NombreDuplicado_MuestraError</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>8.58 s</td>
+      <td><a href="capturas/Registrar_NombreDuplicado_MuestraError.png" target="_blank"><img class="miniatura" src="capturas/Registrar_NombreDuplicado_MuestraError.png" alt="Captura de Registrar_NombreDuplicado_MuestraError"></a></td>
+    </tr>    <tr>
+      <td><strong>Sin nombre no se guarda y se muestra &#39;El nombre es obligatorio.&#39;</strong><div class="detalle">Registrar_SinNombre_MuestraError</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>6.89 s</td>
+      <td><a href="capturas/Registrar_SinNombre_MuestraError.png" target="_blank"><img class="miniatura" src="capturas/Registrar_SinNombre_MuestraError.png" alt="Captura de Registrar_SinNombre_MuestraError"></a></td>
+    </tr></tbody></table>  <h2>HU-03 Consultar plataformas</h2>
+  <table>
+    <thead><tr><th>Escenario</th><th>Tipo</th><th>Estado</th><th>Duración</th><th>Captura</th></tr></thead>
+    <tbody>    <tr>
+      <td><strong>Plataforma con nombre de 60 caracteres y campos opcionales vac&#237;os se muestra completa</strong><div class="detalle">Consultar_NombreMaximoYCamposOpcionalesVacios_SeMuestraCompleto</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>6.84 s</td>
+      <td><a href="capturas/Consultar_NombreMaximoYCamposOpcionalesVacios_SeMuestraCompleto.png" target="_blank"><img class="miniatura" src="capturas/Consultar_NombreMaximoYCamposOpcionalesVacios_SeMuestraCompleto.png" alt="Captura de Consultar_NombreMaximoYCamposOpcionalesVacios_SeMuestraCompleto"></a></td>
+    </tr>    <tr>
+      <td><strong>El listado muestra ID, nombre, fabricante y a&#241;o de cada plataforma</strong><div class="detalle">Consultar_PlataformaRegistrada_SeMuestraConSusDatos</div></td>
+      <td><span class="etiqueta feliz">Camino feliz</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>6.94 s</td>
+      <td><a href="capturas/Consultar_PlataformaRegistrada_SeMuestraConSusDatos.png" target="_blank"><img class="miniatura" src="capturas/Consultar_PlataformaRegistrada_SeMuestraConSusDatos.png" alt="Captura de Consultar_PlataformaRegistrada_SeMuestraConSusDatos"></a></td>
+    </tr>    <tr>
+      <td><strong>Sin sesi&#243;n la API de plataformas no entrega datos (401) y la p&#225;gina pide login</strong><div class="detalle">Consultar_SinSesion_NoMuestraDatos</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>3.34 s</td>
+      <td><a href="capturas/Consultar_SinSesion_NoMuestraDatos.png" target="_blank"><img class="miniatura" src="capturas/Consultar_SinSesion_NoMuestraDatos.png" alt="Captura de Consultar_SinSesion_NoMuestraDatos"></a></td>
+    </tr></tbody></table>  <h2>HU-04 Editar plataforma</h2>
+  <table>
+    <thead><tr><th>Escenario</th><th>Tipo</th><th>Estado</th><th>Duración</th><th>Captura</th></tr></thead>
+    <tbody>    <tr>
+      <td><strong>A&#241;o 2100 (m&#225;ximo) es aceptado al editar</strong><div class="detalle">Editar_AnioEnElLimiteSuperior(&quot;2100&quot;,True)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>8.99 s</td>
+      <td><a href="capturas/Editar_AnioEnElLimiteSuperior_2100_True.png" target="_blank"><img class="miniatura" src="capturas/Editar_AnioEnElLimiteSuperior_2100_True.png" alt="Captura de Editar_AnioEnElLimiteSuperior(&quot;2100&quot;,True)"></a></td>
+    </tr>    <tr>
+      <td><strong>A&#241;o 2101 (m&#225;ximo + 1) es rechazado al editar</strong><div class="detalle">Editar_AnioEnElLimiteSuperior(&quot;2101&quot;,False)</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>8.45 s</td>
+      <td><a href="capturas/Editar_AnioEnElLimiteSuperior_2101_False.png" target="_blank"><img class="miniatura" src="capturas/Editar_AnioEnElLimiteSuperior_2101_False.png" alt="Captura de Editar_AnioEnElLimiteSuperior(&quot;2101&quot;,False)"></a></td>
+    </tr>    <tr>
+      <td><strong>Edita fabricante y a&#241;o; la tabla refleja los cambios</strong><div class="detalle">Editar_DatosValidos_SeActualiza</div></td>
+      <td><span class="etiqueta feliz">Camino feliz</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>9.02 s</td>
+      <td><a href="capturas/Editar_DatosValidos_SeActualiza.png" target="_blank"><img class="miniatura" src="capturas/Editar_DatosValidos_SeActualiza.png" alt="Captura de Editar_DatosValidos_SeActualiza"></a></td>
+    </tr>    <tr>
+      <td><strong>Cambiar el nombre a uno que ya existe es rechazado y no se modifica el registro</strong><div class="detalle">Editar_NombreDeOtraPlataforma_MuestraErrorYNoCambia</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>9.70 s</td>
+      <td><a href="capturas/Editar_NombreDeOtraPlataforma_MuestraErrorYNoCambia.png" target="_blank"><img class="miniatura" src="capturas/Editar_NombreDeOtraPlataforma_MuestraErrorYNoCambia.png" alt="Captura de Editar_NombreDeOtraPlataforma_MuestraErrorYNoCambia"></a></td>
+    </tr></tbody></table>  <h2>HU-05 Eliminar plataforma</h2>
+  <table>
+    <thead><tr><th>Escenario</th><th>Tipo</th><th>Estado</th><th>Duración</th><th>Captura</th></tr></thead>
+    <tbody>    <tr>
+      <td><strong>Si se cancela la confirmaci&#243;n, la plataforma no se elimina</strong><div class="detalle">Eliminar_CancelandoLaConfirmacion_NoSeElimina</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>9.10 s</td>
+      <td><a href="capturas/Eliminar_CancelandoLaConfirmacion_NoSeElimina.png" target="_blank"><img class="miniatura" src="capturas/Eliminar_CancelandoLaConfirmacion_NoSeElimina.png" alt="Captura de Eliminar_CancelandoLaConfirmacion_NoSeElimina"></a></td>
+    </tr>    <tr>
+      <td><strong>Elimina una plataforma confirmando el mensaje y desaparece de la tabla</strong><div class="detalle">Eliminar_Confirmando_SeQuitaDeLaTabla</div></td>
+      <td><span class="etiqueta feliz">Camino feliz</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>9.27 s</td>
+      <td><a href="capturas/Eliminar_Confirmando_SeQuitaDeLaTabla.png" target="_blank"><img class="miniatura" src="capturas/Eliminar_Confirmando_SeQuitaDeLaTabla.png" alt="Captura de Eliminar_Confirmando_SeQuitaDeLaTabla"></a></td>
+    </tr>    <tr>
+      <td><strong>No se puede eliminar una plataforma que tiene videojuegos asociados</strong><div class="detalle">Eliminar_ConVideojuegosAsociados_MuestraError</div></td>
+      <td><span class="etiqueta negativa">Prueba negativa</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>8.52 s</td>
+      <td><a href="capturas/Eliminar_ConVideojuegosAsociados_MuestraError.png" target="_blank"><img class="miniatura" src="capturas/Eliminar_ConVideojuegosAsociados_MuestraError.png" alt="Captura de Eliminar_ConVideojuegosAsociados_MuestraError"></a></td>
+    </tr>    <tr>
+      <td><strong>Con 1 videojuego asociado se bloquea; al quedar en 0 asociados s&#237; se elimina</strong><div class="detalle">Eliminar_DeUnoACeroVideojuegosAsociados</div></td>
+      <td><span class="etiqueta limites">Prueba de l&#237;mites</span></td>
+      <td><span class="etiqueta estado-ok">Exitosa</span></td>
+      <td>11.13 s</td>
+      <td><a href="capturas/Eliminar_DeUnoACeroVideojuegosAsociados.png" target="_blank"><img class="miniatura" src="capturas/Eliminar_DeUnoACeroVideojuegosAsociados.png" alt="Captura de Eliminar_DeUnoACeroVideojuegosAsociados"></a></td>
+    </tr></tbody></table></main>
+<footer>Reporte generado automáticamente por el proyecto CatalogoVideojuegos.PruebasUI</footer>
+</body>
+</html>
